@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://0lny6jkjtgcu"
+path="res://.godot/imported/city-ambience-distant-emergency-sirens-off-quiet-street-vincentmets-1-02-17.mp3-dfd6db4ae738bbf09e07ca113c32e12c.mp3str"
+
+[deps]
+
+source_file="res://Stages/Assets/BG music/city-ambience-distant-emergency-sirens-off-quiet-street-vincentmets-1-02-17.mp3"
+dest_files=["res://.godot/imported/city-ambience-distant-emergency-sirens-off-quiet-street-vincentmets-1-02-17.mp3-dfd6db4ae738bbf09e07ca113c32e12c.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

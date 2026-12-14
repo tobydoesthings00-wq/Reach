@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://ci1g10s11qwlc"]
+
+[ext_resource type="Script" uid="uid://dm3g3omsj3k10" path="res://Stages/obstacle.gd" id="1_kgj18"]
+[ext_resource type="AudioStream" uid="uid://tctcudp42tri" path="res://Stages/Assets/Sfx/explosion.wav" id="3_a7x0r"]
+[ext_resource type="SpriteFrames" uid="uid://cgooopbgpvk0f" path="res://Stages/Assets/Images/Obstacles/new_sprite_frames.tres" id="3_thu6c"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v2651"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nh5gl"]
+size = Vector3(3, 0.49987793, 4.367752)
+
+[node name="Obstacle" type="CharacterBody3D" unique_id=295964838]
+script = ExtResource("1_kgj18")
+
+[node name="Destroy collision" type="Area3D" parent="." unique_id=2069195887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8004024, -1.0997164)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Destroy collision" unique_id=874787860]
+transform = Transform3D(4.5390086, 0, 0, 0, 3.5400252, 0, 0, 0, 4.2746, 0, 0.7269604, -0.21648455)
+shape = SubResource("BoxShape3D_v2651")
+
+[node name="hit collision" type="Area3D" parent="." unique_id=1884375683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2300154, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="hit collision" unique_id=1106190606]
+transform = Transform3D(1.1480335, 0, 0, 0, 1.0696179, 0, 0, 0, 0.66347975, 0, -1.1534798, -1.8356938)
+shape = SubResource("BoxShape3D_nh5gl")
+
+[node name="Hit! sound" type="AudioStreamPlayer" parent="hit collision" unique_id=622468241]
+stream = ExtResource("3_a7x0r")
+
+[node name="Timer" type="Timer" parent="." unique_id=1284540919]
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=714792681]
+transform = Transform3D(16, 0, 0, 0, 16, 0, 0, 0, 16, 0, 2.0183802, 0)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = ExtResource("3_thu6c")
+animation = &"Bag"
+frame_progress = 0.44448903

@@ -1,0 +1,411 @@
+[gd_scene format=3 uid="uid://bq3flo8hqo5pn"]
+
+[ext_resource type="PackedScene" uid="uid://ct1u46vm86wkc" path="res://Stages/player.tscn" id="2_712qj"]
+[ext_resource type="Script" uid="uid://1khxtppuwbs7" path="res://Stages/obstacles.gd" id="3_1visg"]
+[ext_resource type="PackedScene" uid="uid://bxbn1q3e7ex47" path="res://Stages/Scenes/checkpoint.tscn" id="3_6ma07"]
+[ext_resource type="PackedScene" uid="uid://ci1g10s11qwlc" path="res://Stages/obstacle.tscn" id="4_712qj"]
+[ext_resource type="Script" uid="uid://bmsjovuqm20o" path="res://Stages/ui.gd" id="5_7x7s3"]
+[ext_resource type="Script" uid="uid://c1pnv2hdeu5a" path="res://Stages/street_ground.gd" id="5_mj454"]
+[ext_resource type="Texture2D" uid="uid://djyxlln3mki6k" path="res://Stages/Assets/Images/BG/Street.png" id="5_pa07j"]
+[ext_resource type="AudioStream" uid="uid://e2cmwp1luf4m" path="res://Stages/Assets/Sfx/Motor.wav" id="5_vxfc2"]
+[ext_resource type="Texture2D" uid="uid://b4cpb5oxpfqws" path="res://Stages/Assets/Images/BG/Downtown.png" id="6_mj454"]
+[ext_resource type="Texture2D" uid="uid://bgashi8eqsrfg" path="res://Stages/Assets/Images/UI/Ui.png" id="6_o063k"]
+[ext_resource type="AudioStream" uid="uid://bngoyswagjtib" path="res://Stages/Assets/BG music/cyborg-ninja-kevin-macleod-main-version-7993-03-00.mp3" id="6_rmj75"]
+[ext_resource type="AudioStream" uid="uid://dvx72lyx8ya77" path="res://Stages/Assets/Sfx/powerUp.wav" id="7_au200"]
+[ext_resource type="Texture2D" uid="uid://ccl1vh7m0vnwp" path="res://Stages/Assets/Images/BG/skybox.png" id="8_o063k"]
+[ext_resource type="FontFile" uid="uid://dyhi7ty3uyq44" path="res://Stages/Assets/fonts/ka1.ttf" id="9_uy1cx"]
+[ext_resource type="FontFile" uid="uid://b37o0onl2qa3o" path="res://Stages/Assets/fonts/ARCADECLASSIC.TTF" id="11_xn0co"]
+[ext_resource type="AudioStream" uid="uid://b13lacec8fv51" path="res://Stages/Assets/Sfx/Alarm.wav" id="12_37qx4"]
+[ext_resource type="Texture2D" uid="uid://dc1fxvqicowpm" path="res://Stages/Assets/Images/BG/Tallbuilding.png" id="14_6ma07"]
+[ext_resource type="Texture2D" uid="uid://bfj85v6ovhceh" path="res://Stages/Assets/Images/BG/Shortbuilding.png" id="15_au200"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_3u7ln"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_nh5gl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ma07"]
+atlas = ExtResource("6_o063k")
+region = Rect2(30, 89, 5, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_au200"]
+atlas = ExtResource("6_o063k")
+region = Rect2(36, 89, 5, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xn0co"]
+atlas = ExtResource("6_o063k")
+region = Rect2(42, 89, 5, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_37qx4"]
+atlas = ExtResource("6_o063k")
+region = Rect2(30, 83, 5, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_etftn"]
+atlas = ExtResource("6_o063k")
+region = Rect2(36, 83, 5, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wi18h"]
+atlas = ExtResource("6_o063k")
+region = Rect2(42, 83, 5, 5)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3u7ln"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ma07")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_au200")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xn0co")
+}],
+"loop": 1,
+"name": &"Empty",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_37qx4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_etftn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wi18h")
+}],
+"loop": 1,
+"name": &"Full",
+"speed": 8.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8sf18"]
+atlas = ExtResource("6_o063k")
+region = Rect2(1, 1, 13, 98)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5t3av"]
+atlas = ExtResource("6_o063k")
+region = Rect2(30, 3, 11, 79)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xrjoq"]
+atlas = ExtResource("6_o063k")
+region = Rect2(43, 3, 11, 79)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3u7ln"]
+atlas = ExtResource("6_o063k")
+region = Rect2(15, 1, 13, 98)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2j0ki"]
+atlas = ExtResource("6_o063k")
+region = Rect2(55, 79, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xpqvu"]
+atlas = ExtResource("6_o063k")
+region = Rect2(48, 84, 4, 10)
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_8sf18"]
+panorama = ExtResource("8_o063k")
+
+[sub_resource type="Sky" id="Sky_3u7ln"]
+sky_material = SubResource("PanoramaSkyMaterial_8sf18")
+
+[sub_resource type="Environment" id="Environment_nh5gl"]
+background_mode = 2
+sky = SubResource("Sky_3u7ln")
+fog_enabled = true
+fog_light_color = Color(0.057922825, 1.1382923e-05, 0.27129096, 1)
+fog_light_energy = 0.5
+fog_density = 0.02
+fog_sky_affect = 0.0
+
+[node name="Main Stage" type="Node3D" unique_id=248159667]
+
+[node name="Border" type="StaticBody3D" parent="." unique_id=302101054]
+
+[node name="L" type="CollisionShape3D" parent="Border" unique_id=2130739776]
+transform = Transform3D(-2.9802322e-08, 1, 0, -1, -2.9802322e-08, 0, 0, 0, 1, -22, 0, 0)
+shape = SubResource("WorldBoundaryShape3D_3u7ln")
+
+[node name="R" type="CollisionShape3D" parent="Border" unique_id=1830174167]
+transform = Transform3D(-5.7620454e-08, -1, 0, 1, -5.7620454e-08, 0, 0, 0, 1, 22, 0, 0)
+shape = SubResource("WorldBoundaryShape3D_3u7ln")
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=169715893]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1202839088]
+shape = SubResource("WorldBoundaryShape3D_nh5gl")
+
+[node name="Player" parent="." unique_id=2126562535 groups=["GameLogic"] instance=ExtResource("2_712qj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0282059, 29)
+collision_mask = 3
+
+[node name="Street" type="CharacterBody3D" parent="." unique_id=522941092 groups=["GameLogic"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -289)
+script = ExtResource("3_1visg")
+CheckpointScene = ExtResource("3_6ma07")
+ObstacleScene = ExtResource("4_712qj")
+
+[node name="Timer" type="Timer" parent="Street" unique_id=210164505]
+wait_time = 20.0
+one_shot = true
+
+[node name="Invulnerability" type="Timer" parent="Street" unique_id=98435984]
+one_shot = true
+
+[node name="Motor" type="AudioStreamPlayer" parent="Street" unique_id=1616090286]
+stream = ExtResource("5_vxfc2")
+volume_db = -10.0
+pitch_scale = 1.2
+autoplay = true
+
+[node name="BGmusic" type="AudioStreamPlayer" parent="Street" unique_id=1833901862]
+stream = ExtResource("6_rmj75")
+volume_db = -5.0
+
+[node name="Checkkk" type="AudioStreamPlayer" parent="Street" unique_id=178813210]
+stream = ExtResource("7_au200")
+
+[node name="UI" type="Node2D" parent="." unique_id=444073760]
+script = ExtResource("5_7x7s3")
+
+[node name="BoostTank" type="Node2D" parent="UI" unique_id=416088872]
+
+[node name="Extras" type="AnimatedSprite2D" parent="UI/BoostTank" unique_id=594191845]
+visible = false
+position = Vector2(-248, 80)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_3u7ln")
+animation = &"Full"
+frame_progress = 0.9785972
+
+[node name="tankbg" type="Sprite2D" parent="UI/BoostTank" unique_id=1675521890]
+position = Vector2(-280, 0)
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_8sf18")
+
+[node name="ExtraBG" type="Sprite2D" parent="UI/BoostTank" unique_id=976470515]
+visible = false
+position = Vector2(-280, -24)
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_5t3av")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="UI/BoostTank" unique_id=1915768671]
+offset_left = -296.0
+offset_top = -142.5
+offset_right = -264.0
+offset_bottom = 96.0
+max_value = 600.0
+value = 80.0
+fill_mode = 3
+nine_patch_stretch = true
+texture_progress = SubResource("AtlasTexture_xrjoq")
+
+[node name="Tank" type="Sprite2D" parent="UI/BoostTank" unique_id=1977786302]
+position = Vector2(-280, 0)
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_3u7ln")
+
+[node name="Debugtext" type="RichTextLabel" parent="UI" unique_id=1214481326]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -128.0
+offset_top = -160.0
+offset_right = 128.0
+offset_bottom = -64.0
+grow_horizontal = 2
+theme_override_fonts/normal_font = ExtResource("9_uy1cx")
+horizontal_alignment = 1
+
+[node name="Camera2D" type="Camera2D" parent="UI" unique_id=2002822575]
+zoom = Vector2(2, 2)
+
+[node name="Pamirarlavelnose" type="Node2D" parent="UI" unique_id=310939483]
+position = Vector2(-224, 120)
+
+[node name="waaaa" type="Sprite2D" parent="UI/Pamirarlavelnose" unique_id=1428155757]
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_2j0ki")
+
+[node name="flechita" type="Node2D" parent="UI/Pamirarlavelnose" unique_id=1874296236]
+
+[node name="waaaa2" type="Sprite2D" parent="UI/Pamirarlavelnose/flechita" unique_id=2016486214]
+position = Vector2(0, -8)
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_xpqvu")
+
+[node name="Score" type="RichTextLabel" parent="UI" unique_id=757631174]
+offset_left = -184.0
+offset_top = 104.0
+offset_right = 312.0
+offset_bottom = 152.0
+theme_override_fonts/normal_font = ExtResource("9_uy1cx")
+text = "00"
+scroll_active = false
+tab_size = 1
+horizontal_alignment = 2
+
+[node name="Timer" type="RichTextLabel" parent="UI" unique_id=80529098]
+offset_left = -40.0
+offset_top = -160.0
+offset_right = 32.0
+offset_bottom = -136.0
+theme_override_fonts/normal_font = ExtResource("9_uy1cx")
+text = "20.00"
+scroll_active = false
+tab_size = 1
+horizontal_alignment = 1
+visible_characters = 5
+
+[node name="Gameover" type="RichTextLabel" parent="UI" unique_id=1362416778]
+visible = false
+offset_left = -128.0
+offset_top = -80.0
+offset_right = 136.0
+offset_bottom = 134.0
+theme_override_fonts/normal_font = ExtResource("11_xn0co")
+text = "Game over :c"
+horizontal_alignment = 1
+
+[node name="Retry" type="Button" parent="UI/Gameover" unique_id=1978031571]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 158.5
+offset_right = 104.0
+offset_bottom = 185.5
+theme_override_fonts/font = ExtResource("9_uy1cx")
+text = "Retry"
+
+[node name="Menu" type="Button" parent="UI/Gameover" unique_id=793127186]
+layout_mode = 0
+offset_left = 152.0
+offset_top = 158.5
+offset_right = 232.0
+offset_bottom = 185.5
+theme_override_fonts/font = ExtResource("9_uy1cx")
+text = "Menu"
+
+[node name="alarm" type="AudioStreamPlayer" parent="UI" unique_id=1449899257]
+stream = ExtResource("12_37qx4")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1718264885]
+environment = SubResource("Environment_nh5gl")
+
+[node name="StreetGround" type="Node3D" parent="." unique_id=1668466322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -94)
+script = ExtResource("5_mj454")
+
+[node name="Street" type="Sprite3D" parent="StreetGround" unique_id=1688836018]
+transform = Transform3D(-9.616506e-07, -22, -9.616506e-07, 0, -9.616506e-07, 22, -22, 9.616506e-07, 4.203508e-14, 0, -1, -16)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_pa07j")
+
+[node name="Wall Right2" type="Sprite3D" parent="StreetGround/Street" unique_id=1091604964]
+transform = Transform3D(-0.5, 2.1855698e-08, 4.3711392e-08, 4.371139e-08, -2.18557e-08, 0.5, 2.1855701e-08, 0.5, 2.1855696e-08, 4.000001, -0.9999999, 0.49999997)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_mj454")
+
+[node name="Wall left2" type="Sprite3D" parent="StreetGround/Street" unique_id=934980098]
+transform = Transform3D(0.5, -2.1855698e-08, 1.7763568e-15, 0, -2.185569e-08, -0.5, 2.1855698e-08, 0.5, -2.1855692e-08, 4, 0.9999998, 0.50000006)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_mj454")
+
+[node name="Wall Right" type="Sprite3D" parent="StreetGround/Street" unique_id=131355223]
+transform = Transform3D(-0.5, 2.1855698e-08, 4.3711392e-08, 4.371139e-08, -2.18557e-08, 0.5, 2.1855701e-08, 0.5, 2.1855696e-08, -4.045454, -0.99999976, 0.49999997)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_mj454")
+
+[node name="Wall left" type="Sprite3D" parent="StreetGround/Street" unique_id=499144509]
+transform = Transform3D(0.5, -2.1855698e-08, 1.7763568e-15, 0, -2.185569e-08, -0.5, 2.1855698e-08, 0.5, -2.1855692e-08, -4.0454545, 1.0000001, 0.50000006)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_mj454")
+
+[node name="Street2" type="Sprite3D" parent="StreetGround" unique_id=1383281266]
+transform = Transform3D(-9.616506e-07, -22, -9.616506e-07, 0, -9.616506e-07, 22, -22, 9.616506e-07, 4.203508e-14, 0, -1, -370)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("5_pa07j")
+
+[node name="Wall Right2" type="Sprite3D" parent="StreetGround/Street2" unique_id=813803690]
+transform = Transform3D(-0.5, 2.1855698e-08, 4.3711392e-08, 4.371139e-08, -2.18557e-08, 0.5, 2.1855701e-08, 0.5, 2.1855696e-08, 4.000001, -0.9999999, 0.49999997)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_mj454")
+
+[node name="Wall left2" type="Sprite3D" parent="StreetGround/Street2" unique_id=816591862]
+transform = Transform3D(0.5, -2.1855698e-08, 1.7763568e-15, 0, -2.185569e-08, -0.5, 2.1855698e-08, 0.5, -2.1855692e-08, 4, 0.9999998, 0.50000006)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_mj454")
+
+[node name="Wall Right" type="Sprite3D" parent="StreetGround/Street2" unique_id=199134581]
+transform = Transform3D(-0.5, 2.1855698e-08, 4.3711392e-08, 4.371139e-08, -2.18557e-08, 0.5, 2.1855701e-08, 0.5, 2.1855696e-08, -4.045454, -0.99999976, 0.49999997)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_mj454")
+
+[node name="Wall left" type="Sprite3D" parent="StreetGround/Street2" unique_id=1912837478]
+transform = Transform3D(0.5, -2.1855698e-08, 1.7763568e-15, 0, -2.185569e-08, -0.5, 2.1855698e-08, 0.5, -2.1855692e-08, -4.0454545, 1.0000001, 0.50000006)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6_mj454")
+
+[node name="City" type="Node3D" parent="." unique_id=1739619542]
+transform = Transform3D(1.5840001, 0, 0, 0, 1.6800001, 0, 0, 0, 1, 0, 0, -21)
+
+[node name="Sprite3D" type="Sprite3D" parent="City" unique_id=241881538]
+transform = Transform3D(44, 0, 0, 0, 44, 0, 0, 0, 44, -69, 46, -108)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("14_6ma07")
+
+[node name="Sprite3D4" type="Sprite3D" parent="City" unique_id=1707768741]
+transform = Transform3D(44, 0, 0, 0, 44, 0, 0, 0, 44, 96, 46, -57)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("14_6ma07")
+
+[node name="Sprite3D5" type="Sprite3D" parent="City" unique_id=841240929]
+transform = Transform3D(44, 0, 0, 0, 44, 0, 0, 0, 44, 63, 46, -121)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("14_6ma07")
+
+[node name="Sprite3D8" type="Sprite3D" parent="City" unique_id=1678479153]
+transform = Transform3D(44, 0, 0, 0, 44, 0, 0, 0, 44, -66, 46, -266)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("14_6ma07")
+
+[node name="Sprite3D2" type="Sprite3D" parent="City" unique_id=547358632]
+transform = Transform3D(44, 0, 0, 0, 44, 0, 0, 0, 44, -93, 28, -76)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("15_au200")
+
+[node name="Sprite3D3" type="Sprite3D" parent="City" unique_id=977277936]
+transform = Transform3D(44, 0, 0, 0, 44, 0, 0, 0, 44, 78, 28, -97)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("15_au200")
+
+[node name="Sprite3D6" type="Sprite3D" parent="City" unique_id=1285499489]
+transform = Transform3D(44, 0, 0, 0, 44, 0, 0, 0, 44, -85, 28, -324)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("15_au200")
+
+[node name="Sprite3D7" type="Sprite3D" parent="City" unique_id=1194228191]
+transform = Transform3D(44, 0, 0, 0, 44, 0, 0, 0, 44, 72, 28, -270)
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("15_au200")
+
+[connection signal="timeout" from="Street/Timer" to="Street" method="_on_timer_timeout"]
+[connection signal="pressed" from="UI/Gameover/Retry" to="UI" method="_on_button_pressed"]
+[connection signal="pressed" from="UI/Gameover/Menu" to="UI" method="_on_menu_pressed"]

@@ -1,0 +1,177 @@
+[gd_scene format=3 uid="uid://c46hcksejoufy"]
+
+[ext_resource type="Texture2D" uid="uid://djyxlln3mki6k" path="res://Stages/Assets/Images/BG/Street.png" id="1_oal1q"]
+[ext_resource type="Script" uid="uid://70eyss7mrrpc" path="res://Stages/Scenes/main_menu.gd" id="1_r4pya"]
+[ext_resource type="Texture2D" uid="uid://b4cpb5oxpfqws" path="res://Stages/Assets/Images/BG/Downtown.png" id="2_sgwa4"]
+[ext_resource type="Texture2D" uid="uid://bfj85v6ovhceh" path="res://Stages/Assets/Images/BG/Shortbuilding.png" id="3_hqrkh"]
+[ext_resource type="Texture2D" uid="uid://dc1fxvqicowpm" path="res://Stages/Assets/Images/BG/Tallbuilding.png" id="4_rxl61"]
+[ext_resource type="Texture2D" uid="uid://ccl1vh7m0vnwp" path="res://Stages/Assets/Images/BG/skybox.png" id="5_3jvtk"]
+[ext_resource type="Script" uid="uid://d04idxkraxxpo" path="res://Stages/Scenes/camera_3d.gd" id="6_rxl61"]
+[ext_resource type="AudioStream" uid="uid://0lny6jkjtgcu" path="res://Stages/Assets/BG music/city-ambience-distant-emergency-sirens-off-quiet-street-vincentmets-1-02-17.mp3" id="7_3jvtk"]
+[ext_resource type="Texture2D" uid="uid://c4ll8prorryxp" path="res://Stages/Assets/Images/UI/Title.png" id="8_ij7yi"]
+[ext_resource type="Texture2D" uid="uid://bqo432g7kiovg" path="res://Stages/Assets/Images/UI/playbutton.png" id="9_41tmd"]
+[ext_resource type="Texture2D" uid="uid://bury8hwae3b2k" path="res://Stages/Assets/Images/UI/Tutorial.png" id="9_m3v1v"]
+[ext_resource type="FontFile" uid="uid://dyhi7ty3uyq44" path="res://Stages/Assets/fonts/ka1.ttf" id="10_41tmd"]
+[ext_resource type="FontFile" uid="uid://b37o0onl2qa3o" path="res://Stages/Assets/fonts/ARCADECLASSIC.TTF" id="11_2s1pi"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_8sf18"]
+panorama = ExtResource("5_3jvtk")
+
+[sub_resource type="Sky" id="Sky_3u7ln"]
+sky_material = SubResource("PanoramaSkyMaterial_8sf18")
+
+[sub_resource type="Environment" id="Environment_nh5gl"]
+background_mode = 2
+sky = SubResource("Sky_3u7ln")
+fog_enabled = true
+fog_light_color = Color(0.14767376, 4.938215e-05, 0.52573276, 1)
+fog_sky_affect = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2s1pi"]
+atlas = ExtResource("9_41tmd")
+region = Rect2(4, 3, 137, 91)
+
+[node name="Main Menu" type="Node3D" unique_id=522084914]
+script = ExtResource("1_r4pya")
+
+[node name="Street" type="Sprite3D" parent="." unique_id=946274853]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+texture_filter = 0
+texture = ExtResource("1_oal1q")
+
+[node name="Wall" type="Sprite3D" parent="Street" unique_id=802313629]
+transform = Transform3D(-1, 0, -8.742278e-08, 8.742278e-08, -4.371139e-08, -1, -3.821371e-15, -1, 4.371139e-08, 0, 0.99999994, -1)
+texture_filter = 0
+texture = ExtResource("2_sgwa4")
+
+[node name="Street2" type="Sprite3D" parent="Street/Wall" unique_id=1295568248]
+transform = Transform3D(-1, 8.742278e-08, -3.821371e-15, 0, -4.371139e-08, -1, -8.742278e-08, -1, 4.371139e-08, 16, -0.99999994, 1.0000014)
+texture_filter = 0
+texture = ExtResource("1_oal1q")
+
+[node name="Wall" type="Sprite3D" parent="Street/Wall/Street2" unique_id=1040619911]
+transform = Transform3D(-1, 0, -8.742278e-08, 8.742278e-08, -4.371139e-08, -1, -3.821371e-15, -1, 4.371139e-08, 0, 0.99999994, -1)
+texture_filter = 0
+texture = ExtResource("2_sgwa4")
+
+[node name="Building" type="Sprite3D" parent="Street" unique_id=851575927]
+transform = Transform3D(-2, 0, 8.742277e-08, -1.7484555e-07, -9.1793915e-08, -0.99999994, 7.642742e-15, -2.1, 4.3711385e-08, 0, 2.4806082, -2.5500336)
+texture_filter = 0
+texture = ExtResource("3_hqrkh")
+
+[node name="Building4" type="Sprite3D" parent="Street/Building" unique_id=1513466372]
+transform = Transform3D(0.99999994, 0, 3.5527137e-15, 0, 1, 0, 0, 0, 1, 2.4999995, 0.4761905, -4.000001)
+texture_filter = 0
+texture = ExtResource("3_hqrkh")
+
+[node name="Building3" type="Sprite3D" parent="Street/Building" unique_id=151160103]
+transform = Transform3D(0.99999994, 0, 3.5527137e-15, 0, 1, 0, 0, 0, 1, 3.4999995, 0, -1.000001)
+texture_filter = 0
+texture = ExtResource("3_hqrkh")
+
+[node name="Building2" type="Sprite3D" parent="Street/Building" unique_id=1391618387]
+transform = Transform3D(0.99999994, 0, 3.5527137e-15, 0, 1, 0, 0, 0, 1, 0.9999999, 0.4761905, -1.0000005)
+texture_filter = 0
+texture = ExtResource("4_rxl61")
+
+[node name="Building5" type="Sprite3D" parent="Street/Building" unique_id=1486292468]
+transform = Transform3D(0.9999995, 0, 2.842171e-14, 0, 1, 0, 0, 0, 1, 4.4999967, 0.9523811, -3.0000012)
+texture_filter = 0
+texture = ExtResource("4_rxl61")
+
+[node name="Building2" type="Sprite3D" parent="Street" unique_id=1988744020]
+transform = Transform3D(-2, 0, 8.742277e-08, -1.7484555e-07, -9.1793915e-08, -0.99999994, 7.642742e-15, -2.1, 4.3711385e-08, -9.88953, 1.9868854, -2.8274074)
+texture_filter = 0
+texture = ExtResource("3_hqrkh")
+
+[node name="Building4" type="Sprite3D" parent="Street/Building2" unique_id=24044292]
+transform = Transform3D(0.99999994, 0, 3.5527137e-15, 0, 1, 0, 0, 0, 1, 2.4999995, 0.4761905, -4.000001)
+texture_filter = 0
+texture = ExtResource("3_hqrkh")
+
+[node name="Building3" type="Sprite3D" parent="Street/Building2" unique_id=1015175146]
+transform = Transform3D(0.99999994, 0, 3.5527137e-15, 0, 1, 0, 0, 0, 1, 3.4999995, 0, -1.000001)
+texture_filter = 0
+texture = ExtResource("3_hqrkh")
+
+[node name="Building2" type="Sprite3D" parent="Street/Building2" unique_id=1795627162]
+transform = Transform3D(0.99999994, 0, 3.5527137e-15, 0, 1, 0, 0, 0, 1, 0.9999999, 0.4761905, -1.0000005)
+texture_filter = 0
+texture = ExtResource("4_rxl61")
+
+[node name="Building5" type="Sprite3D" parent="Street/Building2" unique_id=232809636]
+transform = Transform3D(0.9999995, 0, 2.842171e-14, 0, 1, 0, 0, 0, 1, 4.4999967, 0.9523811, -3.0000012)
+texture_filter = 0
+texture = ExtResource("4_rxl61")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1007621004]
+environment = SubResource("Environment_nh5gl")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1864239155]
+transform = Transform3D(-0.9376036, 0.10786733, 0.33055127, -0.011544506, 0.9404814, -0.33964902, -0.3475143, -0.32227218, -0.88055354, -2.2480693, 0.17374206, -0.7329855)
+script = ExtResource("6_rxl61")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=753775400]
+stream = ExtResource("7_3jvtk")
+autoplay = true
+
+[node name="Node2D" type="Node2D" parent="." unique_id=342051387]
+
+[node name="Tutorial2" type="Sprite2D" parent="Node2D" unique_id=1954818870]
+visible = false
+position = Vector2(640, 240)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("9_m3v1v")
+
+[node name="Title" type="Sprite2D" parent="Node2D" unique_id=1469791176]
+position = Vector2(608, 184)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_ij7yi")
+
+[node name="Tutorial" type="Button" parent="Node2D" unique_id=1783770939]
+offset_left = 8.0
+offset_top = 536.0
+offset_right = 248.0
+offset_bottom = 592.0
+theme_override_fonts/font = ExtResource("10_41tmd")
+theme_override_font_sizes/font_size = 32
+text = "Tutorial"
+
+[node name="Play" type="Button" parent="Node2D" unique_id=152081072]
+offset_left = 1064.0
+offset_top = 488.0
+offset_right = 1209.0
+offset_bottom = 587.0
+theme_override_fonts/font = ExtResource("10_41tmd")
+theme_override_font_sizes/font_size = 32
+icon = SubResource("AtlasTexture_2s1pi")
+flat = true
+
+[node name="Credits" type="Button" parent="Node2D" unique_id=24889002]
+offset_left = 8.0
+offset_top = 600.0
+offset_right = 176.0
+offset_bottom = 632.0
+theme_override_fonts/font = ExtResource("10_41tmd")
+text = "Credits"
+
+[node name="credits" type="RichTextLabel" parent="Node2D" unique_id=1659902265]
+visible = false
+offset_left = 8.0
+offset_top = 264.0
+offset_right = 424.0
+offset_bottom = 520.0
+theme_override_fonts/normal_font = ExtResource("11_2s1pi")
+theme_override_font_sizes/normal_font_size = 32
+text = "All drawings and code made by:
+TobyDoesThings
+Sound effects made with pixtone by Daisuke \"Pixel\" Amaya and jsfxr
+Music and menu background noise from uppbeat
+\"Cyborg ninja\" by Kevin Macleod
+\"City ambience - distant emergency sirens off quiet street\""
+
+[connection signal="pressed" from="Node2D/Tutorial" to="." method="_on_tutorial_pressed"]
+[connection signal="mouse_entered" from="Node2D/Play" to="." method="_on_play_mouse_entered"]
+[connection signal="mouse_exited" from="Node2D/Play" to="." method="_on_play_mouse_exited"]
+[connection signal="pressed" from="Node2D/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Node2D/Credits" to="." method="_on_credits_pressed"]

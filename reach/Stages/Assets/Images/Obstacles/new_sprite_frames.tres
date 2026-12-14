@@ -1,0 +1,102 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cgooopbgpvk0f"]
+
+[ext_resource type="Texture2D" uid="uid://b7lhw18lh5x6g" path="res://Stages/Assets/Images/Obstacles/Obstacles.png" id="1_3r6bl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4dyrc"]
+atlas = ExtResource("1_3r6bl")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xhe83"]
+atlas = ExtResource("1_3r6bl")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7k6yf"]
+atlas = ExtResource("1_3r6bl")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6tblg"]
+atlas = ExtResource("1_3r6bl")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7e5nr"]
+atlas = ExtResource("1_3r6bl")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y2yl4"]
+atlas = ExtResource("1_3r6bl")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xggxj"]
+atlas = ExtResource("1_3r6bl")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uuqig"]
+atlas = ExtResource("1_3r6bl")
+region = Rect2(64, 64, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4dyrc")
+}],
+"loop": 1,
+"name": &"Bag",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xhe83")
+}],
+"loop": 1,
+"name": &"Bricks",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7k6yf")
+}],
+"loop": 1,
+"name": &"Can",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6tblg")
+}],
+"loop": 1,
+"name": &"Cone",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7e5nr")
+}],
+"loop": 1,
+"name": &"Destroyed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y2yl4")
+}],
+"loop": 1,
+"name": &"Metal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xggxj")
+}],
+"loop": 1,
+"name": &"Stopthing",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uuqig")
+}],
+"loop": 1,
+"name": &"Tungsten",
+"speed": 5.0
+}]

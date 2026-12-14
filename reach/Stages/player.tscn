@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://ct1u46vm86wkc"]
+
+[ext_resource type="Script" uid="uid://yk6gjuuyphvo" path="res://Movement.gd" id="1_uw1vp"]
+[ext_resource type="Texture2D" uid="uid://hpcfym3aqcx6" path="res://icon.svg" id="2_m08h1"]
+[ext_resource type="AudioStream" uid="uid://ch25gigfcd1je" path="res://Stages/Assets/Sfx/Tonk.wav" id="2_x1lj7"]
+[ext_resource type="AudioStream" uid="uid://devmtt5vv0ste" path="res://Stages/Assets/Sfx/Ouch.wav" id="3_x1lj7"]
+[ext_resource type="AudioStream" uid="uid://doklxuhlujprc" path="res://Stages/Assets/Sfx/dash.wav" id="4_cb7xh"]
+[ext_resource type="AudioStream" uid="uid://bwp5uu5hlhn7w" path="res://Stages/Assets/Sfx/jump.wav" id="5_md3xj"]
+[ext_resource type="SpriteFrames" uid="uid://b13pnh645sv1d" path="res://Stages/Assets/Images/Player/new_sprite_frames.tres" id="6_jhsqj"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2j0ki"]
+
+[node name="Player" type="CharacterBody3D" unique_id=2126562535]
+script = ExtResource("1_uw1vp")
+
+[node name="Tonk!" type="AudioStreamPlayer" parent="." unique_id=1555584670]
+stream = ExtResource("2_x1lj7")
+
+[node name="Ouch" type="AudioStreamPlayer" parent="Tonk!" unique_id=1103838614]
+stream = ExtResource("3_x1lj7")
+
+[node name="dash" type="AudioStreamPlayer" parent="Tonk!" unique_id=848597685]
+stream = ExtResource("4_cb7xh")
+
+[node name="Jump!" type="AudioStreamPlayer" parent="Tonk!" unique_id=1271535423]
+stream = ExtResource("5_md3xj")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=912071231]
+transform = Transform3D(1.6720002, 0, 0, 0, 1.131371, 0.7071068, 0, -1.1313708, 0.7071067, 0, 0, 0)
+visible = false
+alpha_cut = 1
+texture = ExtResource("2_m08h1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=411895073]
+shape = SubResource("CapsuleShape3D_2j0ki")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1176337690]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881913, 0, -0.25881913, 0.9659258, 0, 7, 5)
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=357116501]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 0, 1.3001533, 0)
+texture_filter = 0
+sprite_frames = ExtResource("6_jhsqj")
+frame_progress = 0.5625252

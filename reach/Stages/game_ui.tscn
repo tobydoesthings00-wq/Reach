@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://df6udwksbjux1"]
+
+[node name="Game UI" type="Node2D" unique_id=1506042332]
+
+[node name="Boost" type="RichTextLabel" parent="." unique_id=959717101]
+offset_right = 40.0
+offset_bottom = 40.0

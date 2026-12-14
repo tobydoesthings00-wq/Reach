@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bxbn1q3e7ex47"]
+
+[ext_resource type="Script" uid="uid://cjacjc7v0v8pc" path="res://Stages/Scenes/checkpoint.gd" id="1_l054q"]
+[ext_resource type="Texture2D" uid="uid://chpqhawb6u2k7" path="res://Stages/Assets/Images/Checkpoint/Checkpoint_closed.png" id="1_wfl1o"]
+[ext_resource type="Texture2D" uid="uid://be0w84i0ak3ql" path="res://Stages/Assets/Images/Checkpoint/Checkpoint.png" id="2_l054q"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8sf18"]
+size = Vector3(1, 1, 19)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nh5gl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_wfl1o")
+}],
+"loop": 1,
+"name": &"Closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_l054q")
+}],
+"loop": 1,
+"name": &"Open",
+"speed": 5.0
+}]
+
+[node name="Checkpoint" type="Node3D" unique_id=1013382423]
+script = ExtResource("1_l054q")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1412805074]
+transform = Transform3D(14.5, 0, 0, 0, 10.805559, 0, 0, 0, 1, 0, 6, 8)
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1516159435]
+transform = Transform3D(4.4, 0, 0, 0, 3.5000002, 0, 0, 0, 1, 0, 0.64781475, 0)
+shape = SubResource("BoxShape3D_8sf18")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="Area3D" unique_id=1236645943]
+transform = Transform3D(1.5172414, 0, 0, 0, 2.035989, 0, 0, 0, 22, 0, 0.6478147, -8)
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_nh5gl")
+animation = &"Open"

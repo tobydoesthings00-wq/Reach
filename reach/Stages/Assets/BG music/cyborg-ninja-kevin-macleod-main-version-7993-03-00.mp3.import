@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bngoyswagjtib"
+path="res://.godot/imported/cyborg-ninja-kevin-macleod-main-version-7993-03-00.mp3-02aa31967270efc8df1d5ddda8cf80b9.mp3str"
+
+[deps]
+
+source_file="res://Stages/Assets/BG music/cyborg-ninja-kevin-macleod-main-version-7993-03-00.mp3"
+dest_files=["res://.godot/imported/cyborg-ninja-kevin-macleod-main-version-7993-03-00.mp3-02aa31967270efc8df1d5ddda8cf80b9.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
